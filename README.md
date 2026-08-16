@@ -203,6 +203,25 @@ becomes the deciding factor.
 - Road network is small seed data, not real map data
 - No persistence beyond CognoDB itself (no caching layer)
 
+### Road network (seed data)
+
+```mermaid
+graph LR
+    A[Riverside Terminal] ---|3.2 km| B[Oak & 5th]
+    B ---|2.8 km| C[Market Square]
+    C ---|4.1 km| D[Tech Park]
+    A ---|2.5 km| E[Greenwood Heights]
+    E ---|3.6 km| F[Downtown Plaza]
+    F ---|2.1 km| C
+    F ---|4.8 km| G[University Gate]
+    G ---|2.4 km| H[Harbor View]
+    D ---|3.0 km| H
+    B ---|3.3 km| F
+```
+
+This is the exact network created by `seed.js` — the same graph every `shortestPath()` query in
+`matches.js` traverses. Distances are the real `ROAD_TO.distance_km` values stored on each edge.
+
 
 ![alt text](image.png)
 ![alt text](image-1.png)
